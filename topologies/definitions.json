@@ -166,7 +166,7 @@
         "type": "domain_collision",
         "description": "Each agent analyzes the topic from its forced domain. A synthesizer finds the structural connections."
       },
-      "recommended_constraints": ["bisociative", "synectics", "defamiliarize"],
+      "recommended_constraints": ["bisociative", "synectics", "defamiliarize", "verbalized_tails"],
       "best_for": ["radical innovation", "novel connections", "lateral thinking"]
     },
     {
@@ -200,7 +200,7 @@
         "type": "parallel_operations",
         "description": "7 agents apply S-C-A-M-P-E-R in parallel. The moderator synthesizes the best ideas."
       },
-      "recommended_constraints": ["scamper", "limit"],
+      "recommended_constraints": ["scamper", "limit", "verbalized_tails"],
       "best_for": ["product ideation", "systematic innovation", "structured brainstorming"]
     },
     {

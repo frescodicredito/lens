@@ -3,7 +3,7 @@
 
 # Constraint Reference
 
-The 25 cognitive constraints that make up the Lens library, grouped into 7 categories. Each constraint is a structural rule that forces a specific thinking pattern.
+The 26 cognitive constraints that make up the Lens library, grouped into 7 categories. Each constraint is a structural rule that forces a specific thinking pattern.
 
 ## Index
 
@@ -13,7 +13,7 @@ The 25 cognitive constraints that make up the Lens library, grouped into 7 categ
 - **modal** (2): [`modal`](#modal), [`wise_mind`](#wise_mind)
 - **creative** (7): [`bisociative`](#bisociative), [`janusian`](#janusian), [`provocation`](#provocation), [`defamiliarize`](#defamiliarize), [`synectics`](#synectics), [`scamper`](#scamper), [`dissonance`](#dissonance)
 - **analytical** (5): [`abductive`](#abductive), [`elm_route`](#elm_route), [`concept_fan`](#concept_fan), [`assumption_reversal`](#assumption_reversal), [`steelman`](#steelman)
-- **baseline_breaking** (4): [`anti_sycophancy`](#anti_sycophancy), [`anti_completeness`](#anti_completeness), [`anti_coherence`](#anti_coherence), [`raw_signal`](#raw_signal)
+- **baseline_breaking** (5): [`anti_sycophancy`](#anti_sycophancy), [`anti_completeness`](#anti_completeness), [`anti_coherence`](#anti_coherence), [`raw_signal`](#raw_signal), [`verbalized_tails`](#verbalized_tails)
 
 ## structural
 
@@ -464,7 +464,7 @@ Intensity:
 - **5** — ONE sentence. If you need two sentences, your thought is not yet clear
 
 Compatible with: `limit`, `inversion`, `abductive`, `anti_sycophancy`, `anti_coherence`
-Incompatible with: `steelman`
+Incompatible with: `steelman`, `verbalized_tails`
 
 Examples:
 - The critical point in 3 sentences, not one more
@@ -507,3 +507,22 @@ Incompatible with: `limit`, `elm_route`
 Examples:
 - Free thinking on this theme — no structure required
 - Associations, questions, fragments. The raw material before the analysis
+
+### verbalized_tails
+
+**Verbalized tails** — Breaks RLHF mode collapse: instead of one answer, states a set of alternatives with how probable each one is, and samples from the tails. The output is a map of options, never a choice
+
+> Theory: Verbalized Sampling (Zhang et al., ICML 2026), Typicality Bias in preference data
+
+Intensity:
+
+- **1** — List {k} alternatives with their probabilities, sampled from the full distribution. Probabilities label how obvious each option is; they are not facts. Pick no winner
+- **3** — List {k} alternatives sampled at random from the tails of the distribution: each probability below 0.10. Probabilities label how obvious each option is; they are not facts. Pick no winner
+- **5** — List {k} alternatives from the far tails: each probability below 0.01. If an option feels familiar, discard it and sample again. Probabilities label how obvious each option is; they are not facts. Pick no winner
+
+Compatible with: `bisociative`, `provocation`, `defamiliarize`, `synectics`, `scamper`, `assumption_reversal`, `inversion`, `abductive`
+Incompatible with: `anti_completeness`, `steelman`, `elm_route`
+
+Examples:
+- 5 explanations for the churn spike, each with probability below 0.10
+- Collide two frames, then list 5 outcomes from the tails

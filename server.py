@@ -229,7 +229,8 @@ def lens_compose_prompt(
         constraints: JSON string of constraint list. Each constraint is an object
                      with 'type' and optional parameters.
                      Example: [{"type": "inversion"}, {"type": "temporal", "value": "2030"}]
-        output_format: Output schema (perspective_card, field_map, delta_report, raw).
+        output_format: Output schema (perspective_card, field_map, delta_report,
+            distribution_map, raw).
         intensity: Constraint intensity 1-5 (1=soft, 3=firm, 5=absolute).
         extra_instructions: Additional instructions to append.
     """
@@ -264,7 +265,8 @@ def lens_compose_persona(
     Args:
         persona_id: The persona template ID (e.g., 'cto-skeptic').
         topic: The topic or problem to analyze.
-        output_format: Output schema (perspective_card, field_map, delta_report, raw).
+        output_format: Output schema (perspective_card, field_map, delta_report,
+            distribution_map, raw).
         intensity: Constraint intensity 1-5.
     """
     try:

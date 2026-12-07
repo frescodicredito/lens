@@ -12,6 +12,13 @@ All notable changes to Lens are documented here. Format loosely follows
 - `examples/quickstart.py` — compose a constrained prompt without any MCP setup.
 - `CONTRIBUTING.md` and this `CHANGELOG.md`.
 - Claude Code skills are now bundled in `skills/` (previously a separate plugin repo).
+- `verbalized_tails` constraint (`baseline_breaking`), after Verbalized Sampling
+  (Zhang et al., ICML 2026): the agent lists alternatives with how probable each one is
+  and samples from the tails, instead of collapsing on the mode → 26 constraints.
+  Recommended in `bisociation_engine` and `scamper_parallel`.
+- `distribution_map` output schema: options grouped into center and tails bands, with no
+  winner picked. `compose_prompt` warns when `verbalized_tails` meets a single-answer schema.
+- Constraints can declare `defaults` for their placeholders (e.g. `{k}`); caller values win.
 
 ### Changed
 - Generalized branding from "Brain ecosystem" to "LLM reasoning" across server, README,

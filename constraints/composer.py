@@ -119,6 +119,28 @@ Structure your response EXACTLY in this format:
 1. [Concrete test or check #1]
 2. [Concrete test or check #2]
 """,
+    "distribution_map": """
+## Output Format: Distribution Map
+
+Structure your response EXACTLY in this format. It is a map of options, not a choice:
+do not rank by quality, do not pick a winner, do not polish any option into a finished piece.
+
+### CENTER
+[The options a model would most likely give (probability 0.10 or above). One line each,
+with its band in brackets: [center]]
+
+### TAILS
+[Options from the tails, one line each, with its band in brackets: [below 0.10],
+[below 0.05] or [below 0.01]. For each, one short line on what it risks against the brief]
+
+### DISTINCT IDEAS
+[How many genuinely distinct ideas each band holds, after merging near-duplicates
+(the same idea in different words)]
+
+### NOTE ON PROBABILITIES
+[One line: the probabilities are the model's own estimates, unstable across calls.
+They order options by how obvious they are; they are not data]
+""",
     "executive_extract": """
 ## Output Format: Executive Extract
 
@@ -130,6 +152,9 @@ Structure your response in AT MOST 5 bullet points:
 """,
     "raw": "",
 }
+
+# Schemas that ask for one position; list-producing constraints clash with them
+SINGLE_ANSWER_FORMATS = {"perspective_card", "decision_brief", "executive_extract"}
 
 
 def load_library() -> dict:
@@ -200,6 +225,9 @@ def render_constraint(constraint_config: dict, library: dict, intensity: int = 3
         lib_constraint = get_constraint(library, c_type)
     except ValueError:
         return ""
+
+    # Library-level defaults fill placeholders the caller did not set (e.g. {k})
+    constraint_config = {**lib_constraint.get("defaults", {}), **constraint_config}
 
     intensity = max(1, min(5, intensity))
     template = lib_constraint.get("prompt_template", "")
@@ -284,6 +312,15 @@ def compose_prompt(
         c_type = c.get("type", c.get("id", ""))
         if c_type and c_type not in valid_ids:
             warnings.append(f"Constraint '{c_type}' is unknown: ignored (not present in the library)")
+
+    # verbalized_tails yields a list of options; single-answer schemas would collapse it
+    if output_format in SINGLE_ANSWER_FORMATS and any(
+        c.get("type", c.get("id", "")) == "verbalized_tails" for c in constraints
+    ):
+        warnings.append(
+            f"Constraint 'verbalized_tails' produces a list of options, but '{output_format}' "
+            "expects a single answer: use output_format='distribution_map'"
+        )
 
     # Render each constraint
     rendered_constraints = []
@@ -400,6 +437,11 @@ def suggest_constraints(
             {"type": "provocation", "po_statement": "[provocation to specify]", "_reason": "An impossible starting point"},
             {"type": "defamiliarize", "perspective": "an alien anthropologist", "_reason": "Break familiarity"},
         ])
+
+    if any(w in goal_lower for w in ["alternativ", "option", "naming", "brainstorm", "opzion", "nomi", "scontat", "obvious"]):
+        suggestions.append(
+            {"type": "verbalized_tails", "k": 5, "_reason": "Map the options and sample from the tails, not the mode"},
+        )
 
     if any(w in goal_lower for w in ["risk", "premortem", "failure", "danger", "rischio", "fallimento", "pericol"]):
         suggestions.extend([

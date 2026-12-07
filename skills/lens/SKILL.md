@@ -188,7 +188,7 @@ Always add footer:
 
 ## Constraint library — Quick reference
 
-> **Authoritative source:** call `lens_list_constraints()` for the full, current list (25 constraints across 7 categories) and `lens_get_constraint(constraint_id)` for the complete definition of any one. The table below is a non-exhaustive subset for quick orientation — do not treat it as the canonical inventory.
+> **Authoritative source:** call `lens_list_constraints()` for the full, current list (26 constraints across 7 categories) and `lens_get_constraint(constraint_id)` for the complete definition of any one. The table below is a non-exhaustive subset for quick orientation — do not treat it as the canonical inventory.
 
 A few representative constraints (each forces a specific thinking pattern):
 

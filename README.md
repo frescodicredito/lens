@@ -60,7 +60,7 @@ Lens is built from three primitives, in order of importance:
 
 The atomic unit. Everything else is built on constraints. Each one is a structural rule that forces a specific thinking pattern, backed by a named theory and tunable in **intensity (1–5)**.
 
-**25 constraints across 7 categories** ([full reference →](docs/CONSTRAINTS.md)):
+**26 constraints across 7 categories** ([full reference →](docs/CONSTRAINTS.md)):
 
 | Category | Constraints |
 |----------|-------------|
@@ -70,7 +70,7 @@ The atomic unit. Everything else is built on constraints. Each one is a structur
 | `modal` | modal · wise_mind |
 | `creative` | bisociative · janusian · provocation · defamiliarize · synectics · scamper · dissonance |
 | `analytical` | abductive · elm_route · concept_fan · assumption_reversal · steelman |
-| `baseline_breaking` | anti_sycophancy · anti_completeness · anti_coherence · raw_signal |
+| `baseline_breaking` | anti_sycophancy · anti_completeness · anti_coherence · raw_signal · verbalized_tails |
 
 ### 2. Topologies — how agents interact
 
@@ -111,7 +111,7 @@ Nine `/lens*` skills orchestrate sessions for you (bundled in [`skills/`](skills
 
 ### Output formats
 
-Sessions render into purpose-built shapes, not walls of text: **Perspective Card** (single agent), **Field Map** (convergences / divergences / outliers / synthesis), **Delta Report** (baseline vs. constrained), **Cascade Report**, **Chain Output**, **Decision Brief**, **Executive Extract**.
+Sessions render into purpose-built shapes, not walls of text: **Perspective Card** (single agent), **Field Map** (convergences / divergences / outliers / synthesis), **Delta Report** (baseline vs. constrained), **Cascade Report**, **Chain Output**, **Decision Brief**, **Executive Extract**, **Distribution Map** (options by how obvious they are, center vs. tails, no winner picked).
 
 ### MCP tools (the engine)
 
@@ -163,7 +163,7 @@ Then run `/lens` and let it suggest a topology.
 ```
 lens/
 ├── server.py              # FastMCP server (25 tools)
-├── constraints/           # library.json (the 25 constraints) + composer.py
+├── constraints/           # library.json (the 26 constraints) + composer.py
 ├── topologies/            # definitions.json (the 13 topologies)
 ├── personas/templates/    # 5 cognitive templates
 ├── output/formatter.py    # 7 output formats

@@ -145,7 +145,7 @@ Mode: **QUICK** · Agents: 3-4 · Rounds: 1-2 · Interaction: collision · Outpu
 
 **Best for:** ['radical innovation', 'novel connections', 'lateral thinking']
 
-Recommended constraints: [`bisociative`](CONSTRAINTS.md#bisociative), [`synectics`](CONSTRAINTS.md#synectics), [`defamiliarize`](CONSTRAINTS.md#defamiliarize)
+Recommended constraints: [`bisociative`](CONSTRAINTS.md#bisociative), [`synectics`](CONSTRAINTS.md#synectics), [`defamiliarize`](CONSTRAINTS.md#defamiliarize), [`verbalized_tails`](CONSTRAINTS.md#verbalized_tails)
 
 Workflow: Each agent analyzes the topic from its forced domain. A synthesizer finds the structural connections.
 
@@ -173,7 +173,7 @@ Mode: **DEEP** · Agents: 7 · Rounds: 1 · Interaction: parallel_independent ·
 
 **Best for:** ['product ideation', 'systematic innovation', 'structured brainstorming']
 
-Recommended constraints: [`scamper`](CONSTRAINTS.md#scamper), [`limit`](CONSTRAINTS.md#limit)
+Recommended constraints: [`scamper`](CONSTRAINTS.md#scamper), [`limit`](CONSTRAINTS.md#limit), [`verbalized_tails`](CONSTRAINTS.md#verbalized_tails)
 
 Workflow: 7 agents apply S-C-A-M-P-E-R in parallel. The moderator synthesizes the best ideas.
 

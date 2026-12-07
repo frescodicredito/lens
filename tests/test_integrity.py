@@ -10,12 +10,21 @@ Run with pytest:  pytest tests/test_integrity.py
 """
 
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
 LIBRARY_PATH = ROOT / "constraints" / "library.json"
 TOPOLOGIES_PATH = ROOT / "topologies" / "definitions.json"
 PERSONAS_DIR = ROOT / "personas" / "templates"
+
+sys.path.insert(0, str(ROOT))
+from constraints.composer import (  # noqa: E402
+    OUTPUT_SCHEMAS,
+    compose_prompt,
+    load_library,
+    render_constraint,
+)
 
 
 def _load(path):
@@ -36,7 +45,7 @@ def test_headline_counts():
     topologies = _load(TOPOLOGIES_PATH)["topologies"]
     personas = list(PERSONAS_DIR.glob("*.json"))
 
-    assert len(constraints) == 25, f"expected 25 constraints, got {len(constraints)}"
+    assert len(constraints) == 26, f"expected 26 constraints, got {len(constraints)}"
     assert len(categories) == 7, f"expected 7 categories, got {len(categories)}: {sorted(categories)}"
     assert len(topologies) == 13, f"expected 13 topologies, got {len(topologies)}"
     assert len(personas) == 5, f"expected 5 persona templates, got {len(personas)}"
@@ -98,6 +107,38 @@ def test_sub_type_tables_present():
     for cid, table in expectations.items():
         if cid in by_id:
             assert table in by_id[cid], f"constraint '{cid}' missing sub-type table '{table}'"
+
+
+def test_defaults_fill_placeholders():
+    """A constraint's library defaults must fill its placeholders when the caller omits them."""
+    library = load_library()
+    for c in library["constraints"]:
+        defaults = c.get("defaults", {})
+        if not defaults:
+            continue
+        for intensity in (1, 3, 5):
+            text = render_constraint({"type": c["id"]}, library, intensity=intensity)
+            for key in defaults:
+                assert f"{{{key}}}" not in text, (
+                    f"constraint '{c['id']}' leaves '{{{key}}}' unfilled at intensity {intensity}"
+                )
+    # An explicit value from the caller wins over the default
+    text = render_constraint({"type": "verbalized_tails", "k": 7}, library, intensity=3)
+    assert "7 alternatives" in text, "caller value for {k} must override the library default"
+
+
+def test_distribution_map_schema():
+    """The distribution map is a map, not a choice: it must say so and carry both bands."""
+    schema = OUTPUT_SCHEMAS["distribution_map"]
+    for section in ("### CENTER", "### TAILS", "### DISTINCT IDEAS", "### NOTE ON PROBABILITIES"):
+        assert section in schema, f"distribution_map missing section '{section}'"
+    assert "do not pick a winner" in schema
+
+    tails = [{"type": "verbalized_tails"}]
+    clash = compose_prompt(tails, "topic", output_format="perspective_card")["warnings"]
+    assert any("distribution_map" in w for w in clash), "single-answer format must warn"
+    ok = compose_prompt(tails, "topic", output_format="distribution_map")["warnings"]
+    assert not ok, f"distribution_map must not warn, got {ok}"
 
 
 def _run_all():
