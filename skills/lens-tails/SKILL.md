@@ -67,6 +67,8 @@ Launch one agent. Rounds are sequential, not parallel: each round must see what 
 
 Same call, with intensity 5 (each probability below 0.01) and the updated "already listed" list. Launch one agent.
 
+Expect round 3 to cost relevance: in the first measurement (`research/VERBALIZED_TAILS_MEASUREMENT.md`) almost every off-brief item came from below 0.01, especially on names. Keep those items, but make their "what it risks" line honest. Round 2 gave the best ratio of novelty to relevance.
+
 If round 3 still returns reworded center options, say so in the output: the request may have a narrow distribution, or the model may be too small (the paper finds the effect weaker on small models).
 
 ### Step 5: Build the Distribution Map

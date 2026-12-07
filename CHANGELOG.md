@@ -20,6 +20,7 @@ All notable changes to Lens are documented here. Format loosely follows
   winner picked. `compose_prompt` warns when `verbalized_tails` meets a single-answer schema.
 - `/lens-tails` skill: three sequential rounds (center, tails, far tails) into a
   Distribution Map; it never picks a winner.
+  First blind measurement against a plain list in `research/VERBALIZED_TAILS_MEASUREMENT.md`.
 - Constraints can declare `defaults` for their placeholders (e.g. `{k}`); caller values win.
 
 ### Changed
