@@ -18,6 +18,8 @@ All notable changes to Lens are documented here. Format loosely follows
   Recommended in `bisociation_engine` and `scamper_parallel`.
 - `distribution_map` output schema: options grouped into center and tails bands, with no
   winner picked. `compose_prompt` warns when `verbalized_tails` meets a single-answer schema.
+- `/lens-tails` skill: three sequential rounds (center, tails, far tails) into a
+  Distribution Map; it never picks a winner.
 - Constraints can declare `defaults` for their placeholders (e.g. `{k}`); caller values win.
 
 ### Changed

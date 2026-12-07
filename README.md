@@ -95,7 +95,7 @@ Lightweight cognitive templates: a bundle of constraints + a psychology profile.
 
 ### Claude Code skills (the interface)
 
-Nine `/lens*` skills orchestrate sessions for you (bundled in [`skills/`](skills/)):
+Ten `/lens*` skills orchestrate sessions for you (bundled in [`skills/`](skills/)):
 
 | Skill | Mode | Use it to… |
 |-------|------|-----------|
@@ -108,6 +108,7 @@ Nine `/lens*` skills orchestrate sessions for you (bundled in [`skills/`](skills
 | `/lens-scenarios` | DEEP | strategic scenario planning (2×2 matrix) |
 | `/lens-assumptions` | QUICK/DEEP | uncover and invert hidden assumptions |
 | `/lens-deep` | DEEP | single-agent sequential chain with progressive constraints |
+| `/lens-tails` | QUICK | map options from the obvious center to the tails (verbalized sampling) |
 
 ### Output formats
 
@@ -169,7 +170,7 @@ lens/
 ├── output/formatter.py    # 7 output formats
 ├── meta/analytics.py      # efficacy tracking, pattern mining, data-driven suggestions
 ├── integrations/miner.py  # optional adapter: external audience data → personas
-├── skills/                # 9 Claude Code orchestration skills
+├── skills/                # 10 Claude Code orchestration skills
 ├── examples/              # runnable quickstart
 ├── tests/                 # data-graph integrity tests
 ├── scripts/gen_docs.py    # regenerates docs/ from the JSON
