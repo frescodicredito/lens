@@ -37,6 +37,8 @@ Lens Tails maps, it never chooses. No ranking by quality, no winner, no option p
 
 ## Execution
 
+If the `lens` MCP server is not available, do not stop: use the literal prompts in "Without the MCP server" below in place of each `lens_compose_prompt` call. Everything else stays the same.
+
 ### Step 1: Parse input
 
 Extract from the user's message:
@@ -113,6 +115,33 @@ lens_session_save(topology="sequential_chain", topic=request, agents_count=3, ro
 ```
 
 Add the frame constraint to `constraints_used` when one was given.
+
+## Without the MCP server
+
+These are the prompts `lens_compose_prompt` produces for each round, with `{k}`, `{request}` and `{already}` filled in. With a frame, add the frame's rule as a second numbered constraint (e.g. `2. Analyze ENTIRELY through the lens of {domain}. Every concept of the topic has a counterpart`). Skip Step 7.
+
+```
+You are an analyst bound by the following cognitive rules.
+These rules are NOT suggestions: they are RIGID constraints that define how you think.
+Respond in the same language as the Topic below.
+
+## Active constraints
+
+1. {ROUND RULE}
+
+## Additional instructions
+Return one line per alternative: the alternative, then its probability in brackets, e.g. 'Option text [0.30]'. {ALREADY LINE}
+
+## Topic
+
+{request}
+```
+
+| Round | `{ROUND RULE}` | `{ALREADY LINE}` |
+|-------|----------------|------------------|
+| 1, center | List {k} alternatives with their probabilities, sampled from the full distribution. Probabilities label how obvious each option is; they are not facts. Pick no winner | (empty) |
+| 2, tails | List {k} alternatives sampled at random from the tails of the distribution: each probability below 0.10. Probabilities label how obvious each option is; they are not facts. Pick no winner | Already listed, do not repeat them or reword them: {already} |
+| 3, far tails | List {k} alternatives from the far tails: each probability below 0.01. If an option feels familiar, discard it and sample again. Probabilities label how obvious each option is; they are not facts. Pick no winner | Already listed, do not repeat them or reword them: {already} |
 
 ## Examples
 
