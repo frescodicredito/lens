@@ -21,6 +21,11 @@ All notable changes to Lens are documented here. Format loosely follows
 - `/lens-tails` skill: three sequential rounds (center, tails, far tails) into a
   Distribution Map; it never picks a winner.
   First blind measurement against a plain list in `research/VERBALIZED_TAILS_MEASUREMENT.md`.
+- `constraints/seeds.py`: open slots of `bisociative`, `defamiliarize` and `provocation`
+  suggestions are drawn at random from pools of ordinary, specific domains and
+  perspectives, instead of being left to the model (which picks the same "interesting"
+  one for everyone). Idea from mankidev/antialgorithm.
+- `tests/test_meta.py` (run in CI): guards the anti self-default behavior below.
 - Constraints can declare `defaults` for their placeholders (e.g. `{k}`); caller values win.
 
 ### Changed
@@ -37,6 +42,12 @@ All notable changes to Lens are documented here. Format loosely follows
 - Error messages and tool return values no longer leak absolute filesystem paths.
 
 ### Fixed
+- Meta-Lens history suggestions converged on the constraints they already favored: every
+  session added score even when its topic was unrelated (similarity floor 0.1). Unrelated
+  sessions now score nothing, constraints used in the last 5 sessions get half score,
+  and the last slot goes to a rarely used constraint (exploration).
+- `inversion` now warns that the well-known contrarian take is just the second default.
+- Leftover Italian strings in Meta-Lens output translated to English.
 - Session JSON I/O is now corruption-resistant: reads skip malformed files instead of
   crashing all analytics; writes are atomic (temp file + replace).
 - `compose_prompt` now surfaces unknown constraint ids as warnings instead of silently

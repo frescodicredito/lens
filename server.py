@@ -682,7 +682,7 @@ def lens_meta_suggest(
     heuristic = suggest_constraints(topic, goal or "", max_suggestions)
     return json.dumps({
         "source": "heuristic",
-        "note": "Sessioni insufficienti per suggerimenti data-driven. Usando euristica.",
+        "note": "Not enough similar sessions for data-driven suggestions: using heuristics.",
         "topic": topic,
         "goal": goal,
         "suggestions": heuristic,

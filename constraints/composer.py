@@ -5,6 +5,8 @@ import re
 from pathlib import Path
 from typing import Optional
 
+from constraints.seeds import roll as roll_seed
+
 _SAFE_ID_RE = re.compile(r"^[A-Za-z0-9._-]+$")
 
 
@@ -131,7 +133,8 @@ with its band in brackets: [center]]
 
 ### TAILS
 [Options from the tails, one line each, with its band in brackets: [below 0.10],
-[below 0.05] or [below 0.01]. For each, one short line on what it risks against the brief]
+[below 0.05] or [below 0.01]. For each, one short line on why it belongs to this case
+(a fact of the brief, not taste) and one on what it risks against the brief]
 
 ### DISTINCT IDEAS
 [How many genuinely distinct ideas each band holds, after merging near-duplicates
@@ -433,9 +436,9 @@ def suggest_constraints(
 
     if any(w in goal_lower for w in ["creativ", "innovat", "idea", "new", "innova", "ide", "nuov"]):
         suggestions.extend([
-            {"type": "bisociative", "domain_forced": "[domain to specify]", "_reason": "Collision between incompatible frames"},
-            {"type": "provocation", "po_statement": "[provocation to specify]", "_reason": "An impossible starting point"},
-            {"type": "defamiliarize", "perspective": "an alien anthropologist", "_reason": "Break familiarity"},
+            {"type": "bisociative", **roll_seed("bisociative"), "_reason": "Collision between incompatible frames (domain drawn at random)"},
+            {"type": "provocation", **roll_seed("provocation"), "_reason": "An impossible starting point (method drawn at random)"},
+            {"type": "defamiliarize", **roll_seed("defamiliarize"), "_reason": "Break familiarity (perspective drawn at random)"},
         ])
 
     if any(w in goal_lower for w in ["alternativ", "option", "naming", "brainstorm", "opzion", "nomi", "scontat", "obvious"]):
@@ -471,7 +474,7 @@ def suggest_constraints(
     if not suggestions:
         suggestions = [
             {"type": "inversion", "_reason": "The opposite perspective as a useful default"},
-            {"type": "defamiliarize", "perspective": "an observer outside the industry", "_reason": "Fresh eyes"},
+            {"type": "defamiliarize", **roll_seed("defamiliarize"), "_reason": "Fresh eyes (perspective drawn at random)"},
             {"type": "limit", "constraint": "at most 3 arguments, each with one concrete data point", "_reason": "Force concreteness"},
         ]
 

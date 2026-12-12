@@ -27,13 +27,16 @@ jobs:
         run: uv sync
 
       - name: Byte-compile sources
-        run: uv run python -m py_compile server.py constraints/composer.py meta/analytics.py output/formatter.py integrations/miner.py
+        run: uv run python -m py_compile server.py constraints/composer.py constraints/seeds.py meta/analytics.py output/formatter.py integrations/miner.py
 
       - name: Data-graph integrity tests
         run: uv run python tests/test_integrity.py
 
       - name: Security regression tests
         run: uv run python tests/test_security.py
+
+      - name: Meta-Lens suggestion tests
+        run: uv run python tests/test_meta.py
 
       - name: Server smoke test (import + tools)
         run: uv run python tests/test_server.py

@@ -12,3 +12,6 @@ IMPLEMENTATION_DETAIL.md
 
 # personal-vision-mcp local generation cache (written into cwd)
 cache/
+
+# Pages for the owner's local portal: private, never published with the repo
+pagine/

@@ -28,8 +28,8 @@ _Reshape the structure of the reasoning itself._
 Intensity:
 
 - **1** — Raise reasoned doubts about the dominant position
-- **3** — Argue the opposite with concrete evidence and structured reasoning
-- **5** — Demolish the position with maximum argumentative force, making no concessions
+- **3** — Argue the opposite with concrete evidence and structured reasoning. Not the well-known contrarian take: the opposite specific to this case
+- **5** — Demolish the position with maximum argumentative force, making no concessions. Not the well-known contrarian take: the opposite specific to this case
 
 Compatible with: `temporal`, `exclusion`, `limit`, `modal`, `defamiliarize`, `concept_fan`
 Incompatible with: `steelman`

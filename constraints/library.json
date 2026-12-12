@@ -7,11 +7,11 @@
       "category": "structural",
       "theory": "De Bono Reversal, TRIZ #13",
       "description": "Forces the conclusion opposite to the obvious one",
-      "prompt_template": "You MUST argue the OPPOSITE of the obvious position. Do not seek compromise: actively defend the opposite position with evidence and reasoning.",
+      "prompt_template": "You MUST argue the OPPOSITE of the obvious position. Do not seek compromise: actively defend the opposite position with evidence and reasoning. The well-known opposite (the contrarian take everyone has already read) is just the second most common answer: find the opposite that is specific to this case.",
       "intensity_levels": {
         "1": "Raise reasoned doubts about the dominant position",
-        "3": "Argue the opposite with concrete evidence and structured reasoning",
-        "5": "Demolish the position with maximum argumentative force, making no concessions"
+        "3": "Argue the opposite with concrete evidence and structured reasoning. Not the well-known contrarian take: the opposite specific to this case",
+        "5": "Demolish the position with maximum argumentative force, making no concessions. Not the well-known contrarian take: the opposite specific to this case"
       },
       "compatible_with": ["temporal", "exclusion", "limit", "modal", "defamiliarize", "concept_fan"],
       "incompatible_with": ["steelman"],

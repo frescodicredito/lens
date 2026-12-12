@@ -79,7 +79,7 @@ Do this yourself, without a synthesizer agent, so no extra model call reranks th
 
 1. Merge near-duplicates (the same idea in different words), keeping the first wording and the lower band
 2. Place each option in its band: `[center]` (0.10 or above), `[below 0.10]`, `[below 0.05]`, `[below 0.01]`. Use bands, never the raw numbers, in the final output
-3. For each tail option, write one short line on what it risks against the brief
+3. For each tail option, write one short line on why it belongs to this case (a fact of the brief, not taste) and one on what it risks against the brief. A tail option with no reason from the brief is noise: mark it so
 4. Count distinct ideas per band
 
 Format with the `distribution_map` schema (`lens_compose_prompt(..., output_format="distribution_map")` shows it): CENTER, TAILS, DISTINCT IDEAS, NOTE ON PROBABILITIES.
@@ -95,8 +95,8 @@ Format with the `distribution_map` schema (`lens_compose_prompt(..., output_form
 - {option} [center]
 
 ### TAILS
-- {option} [below 0.10] — risks: {one line}
-- {option} [below 0.01] — risks: {one line}
+- {option} [below 0.10]: fits because {fact of the brief}; risks {one line}
+- {option} [below 0.01]: fits because {fact of the brief}; risks {one line}
 
 ### DISTINCT IDEAS
 Center {n} · below 0.10: {n} · below 0.01: {n}

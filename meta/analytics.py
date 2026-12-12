@@ -12,12 +12,22 @@ Provides:
 """
 
 import json
+import random
 import re
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Optional
 
+from constraints.composer import load_library
+
 SESSIONS_DIR = Path(__file__).parent.parent / "sessions"
+
+# Anti self-default: a constraint that worked becomes the new habit if it keeps
+# being suggested. Recent use halves a constraint's score, and one slot goes to a
+# constraint the history has rarely tried.
+RECENT_WINDOW = 5
+RECENT_PENALTY = 0.5
+_rng = random.SystemRandom()
 
 
 def _load_sessions() -> list[dict]:
@@ -223,8 +233,9 @@ def suggest_from_history(
     Strategy:
     1. Find sessions with similar topics (keyword overlap)
     2. Weight by efficacy (useful/surprising)
-    3. Prefer constraints from successful sessions
-    4. Diversify: don't repeat same category too much
+    3. Halve the score of constraints used in the last RECENT_WINDOW sessions
+    4. Reserve the last slot for a rarely used constraint (exploration), so the
+       history does not converge on the constraints it already favors
 
     Returns list of constraint suggestions with confidence and evidence.
     """
@@ -259,13 +270,15 @@ def suggest_from_history(
             if len(w) > 3
         )
 
-        # Topic similarity (Jaccard-like)
+        # Topic similarity (Jaccard-like). Unrelated sessions contribute nothing:
+        # a floor here would let sheer frequency of use outrank relevance.
         overlap = len(topic_words & session_words)
         if not topic_words:
-            similarity = 0.1  # baseline for all sessions
+            similarity = 0.1  # no keywords to compare: weak uniform signal
+        elif overlap == 0:
+            continue
         else:
-            similarity = overlap / len(topic_words | session_words) if (topic_words | session_words) else 0
-            similarity = max(similarity, 0.1)  # minimum baseline
+            similarity = overlap / len(topic_words | session_words)
 
         # Efficacy multiplier
         efficacy = session.get("efficacy", {})
@@ -292,6 +305,12 @@ def suggest_from_history(
     if not constraint_scores:
         return []
 
+    # Sessions are loaded newest first
+    recent = {c for s in sessions[:RECENT_WINDOW] for c in s.get("constraints_used", [])}
+    for c_id, data in constraint_scores.items():
+        if c_id in recent:
+            data["score"] *= RECENT_PENALTY
+
     # Sort by score and return top suggestions
     ranked = sorted(
         constraint_scores.items(),
@@ -299,27 +318,51 @@ def suggest_from_history(
         reverse=True,
     )
 
+    explore = _exploration_pick(sessions, {c for c, _ in ranked}) if max_suggestions >= 2 else None
+    exploit_slots = max_suggestions - 1 if explore else max_suggestions
+
     suggestions = []
-    for c_id, data in ranked[:max_suggestions]:
+    for c_id, data in ranked[:exploit_slots]:
         evidence_summary = []
         for ev in data["evidence"][:2]:
             status = []
             if ev.get("useful"):
-                status.append("utile")
+                status.append("useful")
             if ev.get("surprising"):
-                status.append("sorprendente")
+                status.append("surprising")
             evidence_summary.append(
-                f"{ev['topic']} ({', '.join(status) if status else 'non valutata'})"
+                f"{ev['topic']} ({', '.join(status) if status else 'not rated'})"
             )
 
+        reason = f"Used in {data['count']} similar past sessions"
+        if c_id in recent:
+            reason += " (recently used: score halved)"
         suggestions.append({
             "type": c_id,
-            "_reason": f"Usato in {data['count']} sessioni precedenti",
+            "_reason": reason,
             "_confidence": "data-driven" if data["count"] >= 3 else "limited-data",
             "_evidence": evidence_summary,
         })
 
+    if explore:
+        suggestions.append({
+            "type": explore,
+            "_reason": "Exploration: rarely used in past sessions, so the history does not converge on its habits",
+            "_confidence": "exploration",
+            "_evidence": [],
+        })
+
     return suggestions
+
+
+def _exploration_pick(sessions: list[dict], exclude: set[str]) -> Optional[str]:
+    """Pick at random one of the least used library constraints not already ranked."""
+    usage = Counter(c for s in sessions for c in s.get("constraints_used", []))
+    candidates = [c["id"] for c in load_library()["constraints"] if c["id"] not in exclude]
+    if not candidates:
+        return None
+    least = min(usage[c] for c in candidates)
+    return _rng.choice([c for c in candidates if usage[c] == least])
 
 
 def sequence_efficacy() -> dict:
@@ -482,8 +525,8 @@ def smart_defaults(
                         "mode": "DEEP" if best_topology in ("star", "adversarial_jury", "scenario_matrix", "sequential_chain", "ring", "scamper_parallel") else "QUICK",
                     },
                     "confidence": "data-driven",
-                    "reasoning": f"Basato su {len(similar_sessions)} sessioni simili. "
-                                 f"{best_topology} ha prodotto i migliori risultati.",
+                    "reasoning": f"Based on {len(similar_sessions)} similar sessions. "
+                                 f"{best_topology} produced the best results.",
                     "alternatives": _generate_alternatives(combined_text, best_topology),
                 }
 
